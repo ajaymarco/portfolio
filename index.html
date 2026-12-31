@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rakshith — AI Director &amp; Editor</title>
+  <meta name="description" content="Short films, fashion campaigns and commercials by Rakshith, an AI director and editor. Watch the reel and explore the films.">
+  <meta name="theme-color" content="#10100e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rakshith">
+  <meta property="og:title" content="Rakshith — AI Director &amp; Editor">
+  <meta property="og:description" content="Short films, fashion campaigns and commercials directed and edited by Rakshith.">
+  <link rel="preload" as="image" href="images/stills/workroom.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230E0F11'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23ECECE8'%3ER%3C/text%3E%3C/svg%3E">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="masthead" id="masthead">
+    <div class="wrap">
+      <a href="#top" class="wordmark" aria-label="Rakshith home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        Rakshith
+      </a>
+      <a class="mobile-talk" href="#contact">Let’s talk ↗</a>
+      <button type="button" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8h20"/><path d="M2 16h20"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#work" data-section="work">Films</a>
+        <a href="#studies" data-section="studies">Stills &amp; clips</a>
+        <a href="#info" data-section="info">About</a>
+        <a class="enquire" href="#contact" data-section="contact" aria-label="Let’s talk"><span>Let’s talk</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4M4.5 4H16v11.5"/></svg>
+        </a>
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="top" aria-labelledby="headline">
+      <div class="scene-stage" id="scene-stage" aria-hidden="true">
+        <img class="scene-image is-current" src="images/stills/workroom.webp" alt="" fetchpriority="high" style="--position: 60% 36%; --mobile-position: 68% 40%">
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="byline mono">Rakshith &nbsp; / &nbsp; AI filmmaker &amp; editor</div>
+          <h1 id="headline">AI films,<br><em>cut by hand.</em></h1>
+          <p>I direct short films, fashion stories and commercials, from the first frame to the final grade.</p>
+          <div class="hero-actions">
+            <a class="action primary" href="#/reel">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 2.1a1 1 0 0 1 1.5-.87l10 5.9a1 1 0 0 1 0 1.74l-10 5.9A1 1 0 0 1 3 13.9z"/></svg>
+              Play showreel <span id="reel-runtime"></span>
+            </a>
+            <a class="action secondary" href="#work">View films
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="showcase" aria-label="Featured scenes" role="region">
+          <a class="scene-credit" id="scene-credit" href="#/p/just-the-two-of-us">
+            <span class="mono" id="scene-kind">Short film · 0:51</span>
+            <strong><span id="scene-title">Just the Two of Us</span><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M4.5 4H16v11.5"/></svg></strong>
+          </a>
+          <div class="scene-rail" role="group" aria-label="Choose a scene" id="scene-rail"></div>
+          <div class="scene-controls">
+            <button class="icon-btn" type="button" id="scene-prev" aria-label="Previous scene">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="hero-toggle" aria-label="Pause slideshow"></button>
+            <button class="icon-btn" type="button" id="scene-next" aria-label="Next scene">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work: projects -->
+    <section class="section reveal" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 id="work-title">Selected films</h2>
+          </div>
+          <div class="sec-controls">
+            <div class="seg" role="group" aria-label="Layout">
+              <button type="button" data-view="index" aria-pressed="false">Index</button>
+              <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="swap" id="work-body">
+          <div class="index" id="index">
+            <ol class="index-list" id="index-list"></ol>
+            <aside class="index-preview" id="index-preview" aria-hidden="true">
+              <a class="ip-link" id="ip-link" href="#work" tabindex="-1">
+                <div class="ip-media">
+                  <img class="ip-layer" id="ip-a" alt="">
+                  <img class="ip-layer" id="ip-b" alt="">
+                  <video class="ip-layer" id="ip-video" muted loop playsinline preload="none"></video>
+                </div>
+              </a>
+              <div class="ip-cap">
+                <span class="mono" id="ip-meta"></span>
+                <p id="ip-sum"></p>
+              </div>
+            </aside>
+          </div>
+          <div class="grid" id="work-grid" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated series and film studies -->
+    <section class="section reveal" id="studies" aria-labelledby="studies-title">
+      <div class="wrap rule-top">
+        <div class="sec-head">
+          <div>
+            <h2 id="studies-title"><span id="images" aria-hidden="true"></span><span id="film-stills" aria-hidden="true"></span><span id="clips" aria-hidden="true"></span>Stills &amp; clips</h2>
+            <p class="sec-lede" id="studies-lede"></p>
+          </div>
+          <div class="sec-controls">
+            <div class="seg" role="group" aria-label="Browse stills and clips">
+              <button type="button" data-sfilter="series" aria-pressed="true">Images <span class="c" id="s-series"></span></button>
+              <button type="button" data-sfilter="stills" aria-pressed="false">Film stills<span class="c" id="s-stills"></span></button>
+              <button type="button" data-sfilter="motion" aria-pressed="false">Clips<span class="c" id="s-motion"></span></button>
+            </div>
+          </div>
+        </div>
+        <div class="browse-tools" id="browse-tools">
+          <label>
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6h5m4 0h9M1 14h10m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            <select id="style-filter" aria-label="Filter by style">
+              <option value="">All styles</option>
+              <option value="story">Narrative</option>
+              <option value="fashion">Fashion</option>
+              <option value="portrait">Portraits</option>
+              <option value="brand">Commercial</option>
+              <option value="art">Art &amp; illustration</option>
+            </select>
+          </label>
+          <span role="status" id="browse-total"></span>
+          <label class="view-choice">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="currentColor" aria-hidden="true"><path d="M0 0h4v4H0zM6 0h4v4H6zM12 0h4v4h-4zM0 6h4v4H0zM6 6h4v4H6zM12 6h4v4h-4zM0 12h4v4H0zM6 12h4v4H6zM12 12h4v4h-4z"/></svg>
+            <select id="image-layout" aria-label="Image layout">
+              <option value="series">By series</option>
+              <option value="images">Individual</option>
+              <option value="compact">Compact grid</option>
+            </select>
+          </label>
+        </div>
+        <div class="series-covers swap" id="series-covers"></div>
+        <div class="archive-grid swap" id="archive-grid" hidden></div>
+        <div class="wall swap" id="wall" hidden></div>
+        <div class="wall-more">
+          <button class="ctrl" id="wall-more" type="button">Show more <span class="runtime" id="wall-more-n"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info -->
+    <section class="section reveal" id="info" aria-labelledby="info-title">
+      <div class="wrap info">
+        <figure class="process-shot">
+          <img src="images/stills/hands.webp" alt="Scissors cutting a paper pattern on a worktable" loading="lazy" width="1440" height="1080">
+          <figcaption><a href="#/p/just-the-two-of-us" class="link">Just the Two of Us ↗</a></figcaption>
+        </figure>
+        <div>
+          <h2 id="info-title">Behind the cut</h2>
+          <p>In <i>Just the Two of Us</i>, she reads a message. I stayed on her face long enough to catch the smile. That was all we needed to know.</p>
+          <p>I’m Rakshith. I create shots with generative AI and shape the film through editing, sound and colour in DaVinci Resolve Studio. I work independently and with creative teams worldwide.</p>
+          <ul class="craft" aria-label="Services"><li>AI direction</li><li>Editing</li><li>Sound design</li><li>Colour grading</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact" aria-labelledby="contact-title">
+      <canvas id="grain-field" aria-hidden="true"></canvas>
+      <div class="wrap contact">
+        <span class="live"><i class="dot" aria-hidden="true"></i>Booking projects for 2027</span>
+        <h2 id="contact-title">Have a story <em>in mind?</em></h2>
+        <p>Send me a brief, a reference or just a rough idea.</p>
+        <div class="email-row">
+          <a href="mailto:rakshith.films@gmail.com?subject=Project%20enquiry">rakshith.films@gmail.com
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4.5 4H16v11.5"/></svg>
+          </a>
+          <button id="copy-email" type="button" aria-label="Copy email address" title="Copy email address">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PROJECT PAGE (film projects) ===================== -->
+  <main id="project" hidden></main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <nav class="socials mono" aria-label="Footer">
+          <a class="link" href="#work">Films</a>
+          <a class="link" href="#studies">Stills &amp; clips</a>
+          <a class="link" href="#info">About</a>
+          <a class="link" href="mailto:rakshith.films@gmail.com">Email ↗</a>
+        </nav>
+        <div class="footer-end">
+          <span class="mono">© 2026 Rakshith · Worldwide</span>
+          <a class="mono link" href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===================== GALLERY SHEET ===================== -->
+  <div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="gal-title" hidden>
+    <div class="gal-sheet" id="gal-sheet" tabindex="-1">
+      <div class="gal-ambient" id="gal-ambient" aria-hidden="true"></div>
+
+      <header class="gal-bar">
+        <div class="gal-id">
+          <h2 id="gal-title"></h2>
+          <span class="mono gal-kicker" id="gal-kicker"></span>
+        </div>
+        <div class="gal-tools">
+          <span class="mono gal-count" id="gal-count" aria-live="polite"></span>
+          <button id="series-share" class="tool" type="button" aria-label="Share series" title="Share series" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>
+          </button>
+          <button class="tool" id="gal-play" type="button" aria-label="Play slideshow" aria-pressed="false" title="Slideshow (Space)"></button>
+          <button class="tool" id="gal-mode" type="button" aria-label="Contact sheet" aria-pressed="false" title="Contact sheet (G)">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
+          </button>
+          <button class="tool" id="gal-info-btn" type="button" aria-label="Details" aria-pressed="true" title="Details (I)">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M14.5 4.5v15"/></svg>
+          </button>
+          <button class="tool" id="gal-focus" type="button" aria-label="Focus view" aria-pressed="false" title="Focus view (F)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15h18M9 15v4m6-4v4"/></svg>
+          </button>
+          <button class="tool" id="gal-expand" type="button" aria-label="Fullscreen" title="Fullscreen" hidden>
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4M13 3h4v4M3 13v4h4M17 13v4h-4"/></svg>
+          </button>
+          <button class="tool" id="gal-close" type="button" aria-label="Close" title="Close (Esc)">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="gal-main">
+        <div class="gal-view">
+          <div class="gal-stage" id="gal-stage">
+            <div class="gal-progress" aria-hidden="true"><i id="gal-prog"></i></div>
+            <button class="side-frame" id="side-prev" type="button" aria-label="Previous still"></button>
+            <img id="gal-img" alt="" draggable="false">
+            <button class="side-frame" id="side-next" type="button" aria-label="Next still"></button>
+            <span id="frame-caption" aria-hidden="true"></span>
+            <div class="cinema"><video id="gal-vid" controls playsinline muted hidden></video></div>
+            <button class="icon-btn gal-arrow gal-prev" id="gal-prev" type="button" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="icon-btn gal-arrow gal-next" id="gal-next" type="button" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="gal-rail" id="gal-rail"></div>
+          <div class="gal-grid" id="gal-grid" hidden></div>
+          <div id="series-foot" hidden>
+            <p id="series-note"></p>
+            <button type="button" id="series-next"><span class="mono">Next series</span><span id="series-name"></span></button>
+          </div>
+        </div>
+
+        <aside class="gal-info" id="gal-info" aria-label="Details">
+          <div class="gal-info-inner">
+            <button class="gi-handle" id="gi-handle" type="button" aria-label="Hide details"></button>
+            <div>
+              <span class="mono" id="gi-meta"></span>
+              <h3 class="gi-title" id="gi-title"></h3>
+            </div>
+            <p class="gi-sum" id="gi-sum"></p>
+            <div class="gi-frame">
+              <span class="mono" id="gi-frame-label">This frame</span>
+              <div class="gi-frame-row" id="gi-frame-row">
+                <span class="gi-num" id="gi-num"></span>
+                <div>
+                  <p class="gi-cap" id="gi-cap"></p>
+                  <p class="gi-sub mono" id="gi-sub"></p>
+                  <p class="gi-note" id="gi-note"></p>
+                </div>
+              </div>
+            </div>
+            <details id="gi-extra">
+              <summary>Notes &amp; credits</summary>
+              <p class="gi-body" id="gi-body"></p>
+              <dl class="gi-credits" id="gi-credits"></dl>
+            </details>
+            <div class="gi-actions">
+              <button class="text-btn mono" id="gi-share-item" type="button">Share this</button>
+              <button class="text-btn mono" id="gi-share-set" type="button">Share series</button>
+            </div>
+            <button class="gi-next" id="gi-next" type="button">
+              <span><span class="mono">Next series</span><span class="t" id="gi-next-title"></span></span>
+              <img id="gi-next-img" alt="">
+            </button>
+            <p class="gi-keys mono"><kbd>←</kbd> <kbd>→</kbd> Browse · <kbd>G</kbd> Sheet · <kbd>I</kbd> Details · <kbd>Space</kbd> Play · <kbd>Esc</kbd> Close</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== REEL PLAYER ===================== -->
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pl-title" hidden>
+   <div class="screening">
+    <div class="pl-bar">
+      <div class="pl-title"><strong id="pl-title">Showreel</strong><span class="mono" id="pl-meta"></span></div>
+      <div class="pl-actions">
+        <button class="tool" id="pl-share" type="button" aria-label="Share" title="Share">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>
+        </button>
+        <button class="icon-btn" id="pl-close" type="button" aria-label="Close reel">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cinema"><video id="pl-video" controls playsinline muted poster="images/stills/morning.webp"></video></div>
+   </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="site.js"></script>
+</body>
+</html>
