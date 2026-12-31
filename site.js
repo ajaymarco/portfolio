@@ -231,9 +231,19 @@
     sceneTimer = setTimeout(() => showScene(sceneIndex + 1), 9500);
   }
 
+  function ensureSceneImage(i) {
+    const scene = scenes[(i + scenes.length) % scenes.length];
+    const img = scene && scene.image;
+    if (img && !img.getAttribute('src') && img.dataset.src) {
+      img.src = img.dataset.src;
+    }
+  }
+
   function showScene(index, manual = false) {
     if (manual) heroUserPaused = true;
     sceneIndex = (index + scenes.length) % scenes.length;
+    ensureSceneImage(sceneIndex);
+    ensureSceneImage(sceneIndex + 1);
     const film = PROJECTS[scenes[sceneIndex].project];
     scenes.forEach((scene, i) => {
       scene.image.classList.toggle('is-current', i === sceneIndex);
@@ -249,9 +259,12 @@
     const image = i === 0 ? stage.firstElementChild : new Image();
     image.dataset.shot = scene.shot;
     image.alt = '';
+    const src = i === 0 ? image.src : frame(scene.shot);
     if (i > 0) {
       image.className = 'scene-image';
-      image.src = frame(scene.shot);
+      image.decoding = 'async';
+      image.loading = 'lazy';
+      image.dataset.src = src;
       image.style.setProperty('--position', scene.position);
       image.style.setProperty('--mobile-position', scene.mobile);
       stage.appendChild(image);
@@ -262,7 +275,9 @@
     button.setAttribute('aria-label', scene.label + ' — ' + PROJECTS[scene.project].title);
     const thumb = new Image();
     thumb.alt = '';
-    thumb.src = image.src;
+    thumb.decoding = 'async';
+    if (i > 0) thumb.loading = 'lazy';
+    thumb.src = src;
     thumb.style.objectPosition = scene.position;
     button.appendChild(thumb);
     button.addEventListener('click', () => showScene(i, true));
@@ -1193,6 +1208,7 @@
         gImg.dataset.src = src;
         gImg.alt = it.caption || `${gCol.title}, ${gIndex + 1}`;
         gImg.onload = () => { if (gImg.dataset.src === src) { gImg.classList.add('is-loaded'); restartProgress(); } };
+        gImg.onerror = () => { if (gImg.dataset.src === src) { gImg.classList.add('is-loaded'); restartProgress(); } };
         gImg.src = src;
         if (gImg.complete && gImg.naturalWidth) gImg.onload();
       } else {
@@ -1275,11 +1291,17 @@
 
     [1, -1].forEach((d) => {
       const nb = c.items[(gIndex + d + n) % n];
-      if (nb && nb.type === 'image') { const pre = new Image(); pre.src = nb.src; }
+      if (nb && nb.type === 'image' && !preloadedSrcs.has(nb.src)) {
+        preloadedSrcs.add(nb.src);
+        const pre = new Image();
+        pre.decoding = 'async';
+        pre.src = nb.src;
+      }
     });
   }
 
-  function maybeGestureHint() {
+  const preloadedSrcs = new Set();
+  const maybeGestureHint = () => {
     if (canHover) return;
     try { if (localStorage.getItem('gal-hint')) return; localStorage.setItem('gal-hint', '1'); } catch { return; }
     setTimeout(() => showToast('Swipe to browse · Double-tap to zoom · Swipe down to close', 4200), 700);
@@ -1533,6 +1555,7 @@
       sample.hidden = true;
       count = sampleCounts[slug];
       const source = sheet = new Image();
+      source.decoding = 'async';
       if (!count) return;
       source.onerror = () => { if (sheet === source) box.classList.add('no-strip'); };
       source.onload = () => {

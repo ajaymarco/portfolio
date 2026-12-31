@@ -11,7 +11,7 @@
   <meta property="og:site_name" content="Rakshith">
   <meta property="og:title" content="Rakshith — AI Director &amp; Editor">
   <meta property="og:description" content="Short films, fashion campaigns and commercials directed and edited by Rakshith.">
-  <link rel="preload" as="image" href="images/stills/workroom.webp">
+  <link rel="preload" as="image" href="images/stills/workroom.webp" fetchpriority="high">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230E0F11'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23ECECE8'%3ER%3C/text%3E%3C/svg%3E">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -49,7 +49,7 @@
   <main id="home">
     <section class="hero" id="top" aria-labelledby="headline">
       <div class="scene-stage" id="scene-stage" aria-hidden="true">
-        <img class="scene-image is-current" src="images/stills/workroom.webp" alt="" fetchpriority="high" style="--position: 60% 36%; --mobile-position: 68% 40%">
+        <img class="scene-image is-current" src="images/stills/workroom.webp" alt="" fetchpriority="high" decoding="async" style="--position: 60% 36%; --mobile-position: 68% 40%">
       </div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
@@ -173,7 +173,7 @@
     <section class="section reveal" id="info" aria-labelledby="info-title">
       <div class="wrap info">
         <figure class="process-shot">
-          <img src="images/stills/hands.webp" alt="Scissors cutting a paper pattern on a worktable" loading="lazy" width="1440" height="1080">
+          <img src="images/stills/hands.webp" alt="Scissors cutting a paper pattern on a worktable" loading="lazy" decoding="async" width="1440" height="1080">
           <figcaption><a href="#/p/just-the-two-of-us" class="link">Just the Two of Us ↗</a></figcaption>
         </figure>
         <div>
@@ -265,7 +265,7 @@
           <div class="gal-stage" id="gal-stage">
             <div class="gal-progress" aria-hidden="true"><i id="gal-prog"></i></div>
             <button class="side-frame" id="side-prev" type="button" aria-label="Previous still"></button>
-            <img id="gal-img" alt="" draggable="false">
+            <img id="gal-img" alt="" decoding="async" fetchpriority="high" draggable="false">
             <button class="side-frame" id="side-next" type="button" aria-label="Next still"></button>
             <span id="frame-caption" aria-hidden="true"></span>
             <div class="cinema"><video id="gal-vid" controls playsinline muted hidden></video></div>
